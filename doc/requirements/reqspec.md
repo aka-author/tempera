@@ -1,4 +1,12 @@
-# Historical Timeline. Software Requirement Specification
+# Tempera. Software Requirement Specification
+
+## Conventions
+
+Property names are given in camelCase. An implementation for a specific programming language implies using appropriate style of coding, e.g. snake_case for Python.
+
+Technical properties such as `id` or `createdAt` are omitted from descriptions of object structures. Appropriate technical properties should be suggested at the implementation stage.
+
+A field or property is declared as mandatory unless it is explicitly declared as optional.
 
 ## Definitions
 
@@ -37,7 +45,6 @@
 A _moment_ is a value representing a point on the time axis.
 
 The following properties are definitive for the time axis:
-
 - Time scale type
 - Temporal precision
 
@@ -125,4 +132,48 @@ For example:
 - The moment "25.04.2025" implicitly represents the middle of April 25, 2025 with a _temporal precision_ of one day, meaning the actual point lies within the interval from the beginning to the end of that day.
 - If explicit temporal precision is provided, such as "250 million years ago ± 10 million years," the actual point in time lies somewhere within the interval from 240 to 260 million years ago.
 
+### Time Span
+
+#### Time Span Subtypes
+
+A _time span_ is an object that can be one of the following:
+- A single moment
+- A pair of moments
+
+#### Time Span With One Moment
+
+A time span with one moment contains the properties listed below. 
+
+| Property   | Type   | Meaning
+|------------|--------|--------
+| `earliest` | Moment | A single moment treated as both the earliest and the latest
+
+#### Time Span With Two Moments
+
+A time span with two moments contains the properties listed below. 
+
+| Property   | Type   | Meaning
+|------------|--------|--------
+| `earliest` | Moment | A moment treated as earliest one
+| `latest`   | Moment | A moment treated as latest one
+
 ### Margin
+
+A _margin_ is an object that may be one of the following:
+- Time span
+- `unbounded`, which is a special value
+
+The special value `unbounded` is interpreted as negative infinity for initial margins and as positive infinity for terminal margins.
+
+### Item
+
+An _item_ is an object that contains properties listes below.
+
+| Property         | Type   | Req. | Default       | Meaning
+|------------------|--------|------|---------------|-----------------------------------
+| `wordingFull`    | String | Yes  |               | The full name or title of the item
+| `wordingShort`   | String | No   |               | A short name or title of the item
+| `shortDesc`      | Text   | No   | `wordingFull` | A short description of the item
+| `urlDesc`        | URL    | No   |               | Points to a descriptive resource, e.g., a page in Wikipedia
+| `initialMargin`  | Margin | No   | `unbounded`   | The initial margin of the item
+| `terminalMargin` | Margin | No   | `unbounded`   | The terminal margin of the item
